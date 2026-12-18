@@ -12,3 +12,9 @@ alias e='emacs -nw'
 alias osmc='ssh osmc@192.168.0.100'
 alias tomecao='rsync -av --delete -e ssh /home/eduardo/USP/ eduardo@192.168.0.105:~/USP/'
 
+# --- rclone: ~/Documents/Ciencia/CTI Renato Archer <-> cti:Ciencia/CTI Renato Archer (Google Drive) ---
+# O sentido está no nome. Rede de segurança nos dois: --backup-dir (versão antiga é movida, não
+# destruída) e --max-delete 20 (para com erro se for apagar mais de 20). Para simular: ciencia-enviar -n
+alias ciencia-enviar='rclone sync -vP ~/Documents/Ciencia/CTI\ Renato\ Archer/ cti:Ciencia/CTI\ Renato\ Archer/ --exclude-from ~/.config/rclone/filtros_rclone -l --backup-dir cti:.rclone-lixeira/$(date +%F) --max-delete 20'
+alias ciencia-baixar='rclone sync -vP cti:Ciencia/CTI\ Renato\ Archer/ ~/Documents/Ciencia/CTI\ Renato\ Archer/ --exclude-from ~/.config/rclone/filtros_rclone -l --backup-dir ~/.rclone-lixeira/$(date +%F) --max-delete 20'
+
